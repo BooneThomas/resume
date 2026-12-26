@@ -1,0 +1,64 @@
+\usepackage[a4paper,margin=13.5mm]{geometry}
+\usepackage{fontspec,enumitem,needspace}
+\defaultfontfeatures{Path=fonts/,RawFeature={-liga,-tlig,-calt}}
+\setmainfont{Inter-Regular.ttf}[RawFeature=-tlig,BoldFont=Inter-SemiBold.ttf,ItalicFont=Inter-Italic.ttf]
+\newfontface\TitleFont{InterDisplay-SemiBold.ttf}
+\newfontface\NameFont{Inter-Bold.ttf}
+\usepackage[unicode,pdfborderstyle={/S/U/W 0.3},urlbordercolor={0.34 0.34 0.34}]{hyperref}
+\pdfvariable suppressoptionalinfo 512
+\pagestyle{empty}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% Sizes in PDF points (bp). Each role sets its own size and baseline.
+\newcommand{\Body}{\normalfont\fontsize{10bp}{12.8bp}\selectfont}
+\newcommand{\Display}{\NameFont\fontsize{26bp}{28bp}\selectfont}
+\newcommand{\Role}{\normalfont\fontsize{11bp}{16bp}\selectfont}
+\newcommand{\Small}{\normalfont\fontsize{9.5bp}{14bp}\selectfont}
+\newcommand{\Section}{\bfseries\fontsize{11.8bp}{12.8bp}\selectfont\addfontfeatures{LetterSpace=2.7}}
+\newcommand{\ItemTitle}{\TitleFont\fontsize{11bp}{13bp}\selectfont\addfontfeatures{LetterSpace=0.8}}
+\newcommand{\Stack}{\Small\itshape}
+\newlength{\inset}
+\setlength{\inset}{7bp}
+\newlength{\pairwidth}
+\newcommand{\ActualStart}[1]{\leavevmode\pdfextension literal direct {/Span << /ActualText <FEFF#1> >> BDC}}
+\newcommand{\ActualEnd}{\pdfextension literal direct {EMC}}
+
+\newcommand{\Name}[1]{{\centering\Display #1\par}}
+\newcommand{\Intro}[1]{{\centering\Role #1\par}}
+\newcommand{\Contacts}[1]{{\centering\Small\hyphenpenalty=50\exhyphenpenalty=50 #1\par}\vspace{-1.4bp}}
+\newcommand{\Contact}[1]{\settowidth{\pairwidth}{#1}%
+  \ifdim\pairwidth>\linewidth #1\else\mbox{#1}\fi}
+\newcommand{\Separator}{\discretionary{}{}{\hbox{\space|\space}}}
+\newcommand{\Heading}[2]{\par\Needspace{44bp}\vspace{9.6bp}%
+  {\Section\ActualStart{#2}#1\ActualEnd\par}\nobreak\vspace{2.1bp}%
+  \hrule height .4bp\nobreak\vspace{7.0bp}}
+\newcommand{\Entry}{\par\Needspace{35bp}\vspace{4bp}}
+\newcommand{\Pair}[3]{\par\begingroup\raggedright\leftskip=\inset
+  \settowidth{\pairwidth}{#1\hspace{7bp}#2}%
+  \if\relax\detokenize{#3}\relax #1\par
+  \else\ifdim\pairwidth>\dimexpr\linewidth-\inset\relax
+    #1\par\nobreak{\raggedleft #2\par}%
+  \else
+    \rightskip=0pt\parfillskip=0pt \ActualStart{#3}#1\hfill #2\ActualEnd\par
+  \fi\fi\endgroup}
+\newcommand{\Title}[3]{{\ItemTitle\Pair{#1}{\Body #2}{#3}}}
+% Prefer standard spacing. Tighten only the tracking before wrapping a long row.
+\newcommand{\ProjectRow}[3]{{\ItemTitle #1#2}{\Small\space\textbar{}\space}{\Stack #3}}
+\newcommand{\Project}[4]{%
+  \settowidth{\pairwidth}{\ProjectRow{}{#1}{#2}\hspace{7bp}{\Body #3}}%
+  \ifdim\pairwidth>\dimexpr\linewidth-\inset\relax
+    \Pair{\ProjectRow{\addfontfeatures{LetterSpace=0.55}}{#1}{\addfontfeatures{LetterSpace=-0.45}#2}}{\Body #3}{#4}%
+  \else
+    \Pair{\ProjectRow{}{#1}{#2}}{\Body #3}{#4}%
+  \fi}
+\newcommand{\Subtitle}[3]{\nobreak\vspace{1bp}{\Body\Pair{\itshape #1}{\Body #2}{#3}}}
+\newcommand{\Block}[1]{{\Body\raggedright\leftskip=\inset #1\par}}
+\newcommand{\Skill}[1]{\Block{#1}}
+\newlist{points}{itemize}{1}
+\setlist[points]{label=\textbullet,leftmargin=22bp,labelsep=5bp,itemsep=1.2bp,topsep=2.2bp,parsep=0pt,partopsep=0pt}
+\newcommand{\Bullet}[1]{\item #1}

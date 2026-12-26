@@ -1,0 +1,16 @@
+Voorbeeldstudent
+demo@example.org | Teststad
+Opleiding
+Voorbeeldhogeschool Gent
+Fictieve opleiding Informatica 2021 – 2024
+Ervaring
+Stagiair softwareontwikkeling 2024
+Fictief testbedrijf Gent
+• Schreef tests voor de import van CSV-bestanden.
+Projecten
+Testproject | Python, PostgreSQL 2024
+• Bouwde een zoekfunctie voor de testcatalogus.
+Technische vaardigheden
+Talen: Python, C++, C#
+Interesses
+Muziek en literatuur

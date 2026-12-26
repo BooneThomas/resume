@@ -1,0 +1,98 @@
+@font-face { font-family: Inter; src: url(fonts/Inter-Regular.woff2) format("woff2"); font-weight: 400 }
+@font-face { font-family: Inter; src: url(fonts/Inter-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.woff2) format("woff2"); font-weight: 600 }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.woff2) format("woff2"); font-weight: 700 }
+@font-face { font-family: "Inter Display"; src: url(fonts/InterDisplay-SemiBold.woff2) format("woff2"); font-weight: 600 }
+
+* { box-sizing: border-box }
+:root {
+  --title: 1.1rem;
+  --small: .95rem;
+  --section: 1.18rem;
+  color-scheme: light;
+  background: #f3f4f4;
+  color: #000;
+  font: 112.5%/1.43 Inter;
+  font-synthesis: none;
+  font-variant-ligatures: none;
+}
+body { margin: 0 auto 4rem; max-width: 59rem }
+nav { display: flex; justify-content: flex-end; padding: 1.15rem 0 }
+nav a { background: #192632; color: white; text-decoration: none; padding: .8rem 1.15rem; font-size: .84rem; font-weight: 600; border-radius: .24rem }
+nav a:hover { background: #31485b }
+a { color: inherit; text-decoration: underline 1px #555; text-underline-offset: .16em }
+a:focus-visible { outline: 3px solid #1977ab; outline-offset: 4px }
+main { background: white; padding: 2.3rem 2.7rem 3rem; border: 1px solid #dfe1e2; overflow-wrap: anywhere }
+header, .contact p { text-align: center }
+header { line-height: 1.28; margin-bottom: 1.45rem }
+h1 { font-size: 2.6rem; font-weight: 700; margin: 0 0 .28rem }
+header p { margin: .15rem 0 }
+header > p { font-size: clamp(.92rem, 4.7vw, var(--title)); text-wrap: balance }
+.contact { margin-top: .48rem; font-size: var(--small) }
+h2 {
+  font-size: var(--section);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .027em;
+  border-bottom: 1px solid;
+  margin: 1.25rem 0 .55rem;
+  padding-bottom: .1rem;
+}
+p { margin: .22rem 0 }
+strong { font-weight: 600 }
+section > p, .entry { margin-inline: .7rem }
+.entry + .entry { margin-top: .88rem }
+.inline { line-height: 1.55 }
+.divider { margin-inline: .08rem; font-weight: 400 }
+.row { display: flex; gap: .1rem .75rem; justify-content: space-between; line-height: 1.38 }
+.row > span { min-width: 0; text-wrap: pretty }
+.row > span + span { flex-shrink: 0; max-width: 45%; font: 400 1rem/1.38 Inter; letter-spacing: normal; text-align: right }
+h3, .entry h2 {
+  font: 600 var(--title)/1.38 "Inter Display";
+  margin: 0;
+  border: none;
+  text-transform: none;
+  letter-spacing: .008em;
+}
+.stack { font: 400 var(--small)/1.38 Inter; letter-spacing: normal; text-wrap: balance }
+em { font-weight: 400 }
+ul { padding-left: 1.5rem; margin: .42rem 0 }
+li { text-wrap: pretty; padding-left: .1rem; margin: .29rem 0 }
+li::marker { font-size: .8em }
+@media (max-width: 66rem) {
+  .stack { display: block }
+  .stack .divider { display: none }
+}
+@media (max-width: 61rem) {
+  nav { padding: .75rem 1.15rem }
+  main { padding: 2rem 5vw; border: 0 }
+  .contact .inline { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; gap: .15rem 1.5rem }
+  .contact .divider { display: none }
+  section .inline { font-size: .93rem }
+}
+@media (max-width: 45rem) {
+  section .inline > span { display: block }
+  section .divider, section .inline > .divider { display: none }
+  .row { flex-direction: column }
+  .row > span + span { max-width: 100%; text-align: left }
+}
+@media (max-width: 39rem) {
+  :root { font-size: 106.25%; background: white }
+  header > p { font-size: clamp(.9rem, 4.7vw, 1.05rem) }
+  h1 { font-size: clamp(1.55rem, 8vw, 2rem) }
+  nav { border-bottom: 1px solid #ddd }
+  section > p, .entry { margin-inline: 0; text-wrap: pretty }
+  section .inline { font-size: 1rem }
+  .contact .inline { display: block }
+  .contact .inline > span:not(.divider) { display: block; padding: .05rem 0 }
+  .row > span + span { color: #474f54 }
+  ul { padding-left: 1.1rem }
+  li { margin-bottom: .55rem }
+}
+@media print {
+  nav { display: none }
+  body, main { margin: 0; padding: 0; max-width: none; border: 0 }
+  :root { font-size: 11pt; background: white }
+  h2, h3 { break-after: avoid }
+  li { break-inside: avoid }
+}

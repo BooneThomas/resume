@@ -1,0 +1,59 @@
+schema_version: 1
+language: "nl-BE"
+person:
+  name: "Voorbeeldstudent"
+  contacts:
+    - id: c01
+      text: demo@example.org
+      href: mailto:demo@example.org
+    - id: c02
+      text: Teststad
+sections:
+  - id: s01
+    kind: education
+    heading: Opleiding
+    entries:
+      - id: e01
+        title: Voorbeeldhogeschool
+        right: Gent
+        subtitle: Fictieve opleiding Informatica
+        subright: "2021 – 2024"
+  - id: s02
+    kind: experience
+    heading: Ervaring
+    entries:
+      - id: e02
+        title: Stagiair softwareontwikkeling
+        right: "2024"
+        subtitle: Fictief testbedrijf
+        subright: Gent
+        bullets:
+          - id: b01
+            text: Schreef tests voor de import van CSV-bestanden.
+  - id: s03
+    kind: projects
+    heading: Projecten
+    entries:
+      - id: e03
+        title: Testproject
+        stack: Python, PostgreSQL
+        right: "2024"
+        bullets:
+          - id: b02
+            text: Bouwde een zoekfunctie voor de testcatalogus.
+  - id: s04
+    kind: skills
+    heading: Technische vaardigheden
+    entries:
+      - id: e04
+        label: Talen
+        text: Python, C++, C#
+  - id: s05
+    kind: custom
+    heading: Interesses
+    entries:
+      - id: e05
+        blocks:
+          - id: p01
+            kind: paragraph
+            text: Muziek en literatuur
