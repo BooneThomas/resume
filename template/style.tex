@@ -21,7 +21,6 @@
 \newcommand{\Small}{\normalfont\fontsize{9.5bp}{14bp}\selectfont}
 \newcommand{\Section}{\bfseries\fontsize{11.8bp}{12.8bp}\selectfont\addfontfeatures{LetterSpace=2.7}}
 \newcommand{\ItemTitle}{\TitleFont\fontsize{11bp}{13bp}\selectfont\addfontfeatures{LetterSpace=0.8}}
-\newcommand{\Stack}{\Small\itshape}
 \newlength{\inset}
 \setlength{\inset}{7bp}
 \newlength{\pairwidth}
@@ -47,15 +46,6 @@
     \rightskip=0pt\parfillskip=0pt \ActualStart{#3}#1\hfill #2\ActualEnd\par
   \fi\fi\endgroup}
 \newcommand{\Title}[3]{{\ItemTitle\Pair{#1}{\Body #2}{#3}}}
-% Prefer standard spacing. Tighten only the tracking before wrapping a long row.
-\newcommand{\ProjectRow}[3]{{\ItemTitle #1#2}{\Small\space\textbar{}\space}{\Stack #3}}
-\newcommand{\Project}[4]{%
-  \settowidth{\pairwidth}{\ProjectRow{}{#1}{#2}\hspace{7bp}{\Body #3}}%
-  \ifdim\pairwidth>\dimexpr\linewidth-\inset\relax
-    \Pair{\ProjectRow{\addfontfeatures{LetterSpace=0.55}}{#1}{\addfontfeatures{LetterSpace=-0.45}#2}}{\Body #3}{#4}%
-  \else
-    \Pair{\ProjectRow{}{#1}{#2}}{\Body #3}{#4}%
-  \fi}
 \newcommand{\Subtitle}[3]{\nobreak\vspace{1bp}{\Body\Pair{\itshape #1}{\Body #2}{#3}}}
 \newcommand{\Block}[1]{{\Body\raggedright\leftskip=\inset #1\par}}
 \newcommand{\Skill}[1]{\Block{#1}}

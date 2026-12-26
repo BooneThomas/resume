@@ -82,11 +82,7 @@ def render(data):
                     macro("Entry")
                 title = linked(e["title"], e.get("href"))
                 right = escape(e.get("right", ""))
-                if "stack" in e:
-                    macro("Project", title, escape(e["stack"]), right,
-                          pairtext(e["title"] + " | " + e["stack"], e.get("right")))
-                else:
-                    macro("Title", title, right, pairtext(e["title"], e.get("right")))
+                macro("Title", title, right, pairtext(e["title"], e.get("right")))
             if "subtitle" in e:
                 macro("Subtitle", linked(e["subtitle"], e.get("subtitle_href")), escape(e.get("subright", "")),
                       pairtext(e["subtitle"], e.get("subright")))

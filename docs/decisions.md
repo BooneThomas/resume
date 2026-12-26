@@ -16,16 +16,15 @@ De pdf gebruikt één A4-kolom met marges van 13,5 mm. De maten in `template/sty
 | Instellingen, functies en projecten | Display SemiBold 600 | 11 pt |
 | Tekst, bullets en datums | Regular 400 | 10 pt op 12,8 pt |
 | Opleidingen en organisaties | Italic 400 | 10 pt |
-| Technologieën naast een titel | Italic 400 | 9,5 pt |
 | Categorielabels | SemiBold 600 | 10 pt |
 
 De eerste sectiekop staat 21 pt onder de contactregel, gemeten tussen de basislijnen. Onder elke sectiekop staat een lijn van 0,4 pt. De inhoud springt 7 pt in en de bullettekst 22 pt. De lijst voegt 1,2 pt tussen bullets toe. Tussen opeenvolgende items komt 4 pt boven op de normale afstand. De actuele inhoud past op één pagina. Bij overloop blijft alle tekst behouden en volgt een waarschuwing.
 
-De [optische Display-uitvoering van Inter](https://rsms.me/inter/) geeft titels compactere lettervormen. Een breedtemeting reserveert 7 pt vóór het rechtsveld. Bij lange projectregels wijzigt de extra letterafstand van de titel van 0,8% naar 0,55% van de corpsgrootte en die van de technologieën naar −0,45%. Dit behoudt de lettergrootte en de vorm van de tekens. Bij verdere overloop breekt de tekst af en komt het rechtsveld rechts op de volgende regel. De regel kent geen projectnamen. De template bewaart korte slotgroepen bij bullets bij elkaar.
+De [optische Display-uitvoering van Inter](https://rsms.me/inter/) geeft titels compactere lettervormen. Een breedtemeting reserveert 7 pt vóór het rechtsveld. Projectregels tonen alleen naam en eventueel jaartal. Technologieën staan in de bullets. Bij overloop breekt de tekst af en komt het rechtsveld rechts op de volgende regel. De regel kent geen projectnamen. De template bewaart korte slotgroepen bij bullets bij elkaar.
 
 Rechtsvelden gebruiken gemeten tekstbreedte, flexibele ruimte en een terugval naar twee regels. Poppler groepeerde op één regel geplaatste jaartallen anders soms in een eigen kolom. Daarom bevat zo’n regel een PDF ActualText-weergave van dezelfde tekst. De controle vergelijkt de volledige Poppler-volgorde met een onafhankelijke bronwandeling. Sectiekoppen gebruiken eveneens ActualText om de originele schrijfwijze bij extractie te behouden. Daarnaast vergelijkt pypdf de getekende tekst onafhankelijk met de bron, met uitsluitend de koppen in hoofdletters en zonder opmaakspaties. De layout-extractie en paginabeelden blijven beschikbaar voor diagnose. Een expliciete koppeling kan over meer dan één annotatie lopen.
 
-Alleen het lijstteken, de verticale streep bij contacten, talen en een projectstack, en de dubbele punt na een los skill-label zijn gegenereerde leestekens. Bij afbreking tussen contacten verdwijnt de scheiding. Zichtbare lange links mogen aan een leesteken afbreken. De vergelijking herstelt alleen regelovergangen binnen bekende lange linktekst en de bekende contactgrens. Andere spaties worden samengevoegd en Unicode wordt naar NFC genormaliseerd.
+Alleen het lijstteken, de verticale streep bij contacten en talen, en de dubbele punt na een los skill-label zijn gegenereerde leestekens. Bij afbreking tussen contacten verdwijnt de scheiding. Zichtbare lange links mogen aan een leesteken afbreken. De vergelijking herstelt alleen regelovergangen binnen bekende lange linktekst en de bekende contactgrens. Andere spaties worden samengevoegd en Unicode wordt naar NFC genormaliseerd.
 
 ## Publicatie en privacy
 

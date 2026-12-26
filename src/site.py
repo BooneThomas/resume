@@ -94,8 +94,6 @@ def website(data):
             out.append('<div class="entry">')
             if "title" in e:
                 title = anchor(e["title"], e.get("href"))
-                if "stack" in e:
-                    title += f' <span class="stack"><span class="divider" aria-hidden="true">|</span> <em>{escape(e["stack"])}</em></span>'
                 out.append(line("h3" if tag == "section" else "h2", title, e.get("right")))
             if "subtitle" in e:
                 out.append(line("p", f'<em>{anchor(e["subtitle"], e.get("subtitle_href"))}</em>', e.get("subright")))

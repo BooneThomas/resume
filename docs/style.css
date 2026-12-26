@@ -54,15 +54,10 @@ h3, .entry h2 {
   text-transform: none;
   letter-spacing: .008em;
 }
-.stack { font: 400 var(--small)/1.38 Inter; letter-spacing: normal; text-wrap: balance }
 em { font-weight: 400 }
 ul { padding-left: 1.5rem; margin: .42rem 0 }
 li { text-wrap: pretty; padding-left: .1rem; margin: .29rem 0 }
 li::marker { font-size: .8em }
-@media (max-width: 66rem) {
-  .stack { display: block }
-  .stack .divider { display: none }
-}
 @media (max-width: 61rem) {
   nav { padding: .75rem 1.15rem }
   main { padding: 2rem 5vw; border: 0 }

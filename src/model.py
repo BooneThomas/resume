@@ -134,8 +134,6 @@ def reading(data, *, heading_style=str):
                 continue
             if "title" in e:
                 yield e["title"], [e["href"]] if "href" in e else []
-            if "stack" in e:
-                yield "| " + e["stack"], []
             for field in ("right", "subtitle", "subright"):
                 if field in e:
                     yield e[field], [e["subtitle_href"]] if field == "subtitle" and "subtitle_href" in e else []

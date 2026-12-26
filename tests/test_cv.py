@@ -378,7 +378,8 @@ def test_inter_layout(doc):
     assert result["pages"] == 1
     assert set(result["fonts"]) == {Path(name).stem for name in fonts.PRINT}
     lines = (folder / "text.txt").read_text(encoding="utf8").splitlines()
-    assert project["title"] + " | " + project["stack"] + " 2028" in lines
+    assert project["title"] + " 2028" in lines
+    assert project["stack"] not in " ".join(lines)
     assert "2029" in lines
     page = PdfReader(folder / "cv.pdf").pages[0]
     spans = []
@@ -395,8 +396,23 @@ def test_inter_layout(doc):
     assert style("OPLEIDING")[:2] == ("Inter-SemiBold", 11.8)
     assert style("Fictieve opleiding")[:2] == ("Inter-Italic", 10)
     assert style("Talen:")[:2] == ("Inter-SemiBold", 10)
-    title, stack, date = [style(project[key]) for key in ("title", "stack", "right")]
+    title, date = [style(project[key]) for key in ("title", "right")]
     assert title[:2] == ("InterDisplay-SemiBold", 11)
-    assert stack[:2] == ("Inter-Italic", 9.5)
     assert date[:2] == ("Inter-Regular", 10)
-    assert title[2] == stack[2] == date[2]
+    assert title[2] == date[2]
+
+
+def test_project_stack_is_metadata(doc):
+    from src.site import website
+    from src.latex import render
+    project = doc["sections"][2]["entries"][0]
+    project["bullets"][0]["text"] = "Gebruikte Python en PostgreSQL."
+    original = deepcopy(doc)
+    del original["sections"][2]["entries"][0]["stack"]
+    assert website(doc) == website(original)
+    assert render(doc) == render(original)
+    assert list(reading(doc)) == list(reading(original))
+    assert project["bullets"][0]["text"] in website(doc)
+    folder = Path("metadata")
+    build_pdf(doc, folder)
+    assert project["bullets"][0]["text"] in (folder / "text.txt").read_text(encoding="utf-8")

@@ -64,7 +64,7 @@ Gebruik de voorbeelden in `examples/demo.yaml`. Kopieer de structuur van één i
 | --- | --- |
 | Opleiding | `education` met `title` voor instelling, `right` voor plaats, `subtitle` voor opleiding en `subright` voor periode |
 | Stage of baan | `experience` met functie, periode, organisatie en plaats of de bestaande volgorde uit de bron. Voeg bijdragen toe als `bullets` |
-| Project | `projects` met `title`, eventueel `href`, `stack`, `right` en `bullets` |
+| Project | `projects` met `title`, optioneel een link, jaartal, organisatie en bullets. Het veld `stack` is uitsluitend metadata |
 | Vaardigheden | `skills` met `label` en `text`, of de volledige letterlijke regel in `text` |
 | Andere rubriek | `custom` met `blocks` van soort `paragraph` of `bullet` |
 
@@ -105,7 +105,7 @@ De zichtbare tekst staat uitsluitend in `content/cv.yaml`. Het importarchief bli
 
 Bij een nieuwe opdracht vóór het eerste akkoord vergelijk je de wijzigingen met `review/start/cv.yaml` en de letterlijke import. Controleer elk gewijzigd pad en de bijbehorende oude en nieuwe waarde tegen het verzoek. Bereken pas daarna de nieuwe `delta` via `digest(encode(list(changes(imported, doc))))` uit `src.workflow`, met beide documenten ingelezen via `source`. De controlewaarde voor contacten is `digest(encode(doc["person"]["contacts"]))`. Een gewijzigde controlewaarde is geen akkoord. Neem het revisiebestand mee in de back-up en laat het nooit automatisch vernieuwen tijdens een build.
 
-De standaardsjabloon gebruikt een professionele titel en vier contacten. Daarna volgen Education, Experience, Projects, Technical Skills en Languages. Gebruik voor talen `kind: languages` en een item met `id` en `text` per taal. Gebruik onder Experience alleen professionele functies. Geef bij Projects naam en optionele technologieën op, met de organisatie als ondertitel. Hou historische details in het lokale archief. Controleer dat de huidige preview geen verouderde paginabeelden bevat.
+De standaardsjabloon gebruikt een professionele titel en vier contacten. Daarna volgen Education, Experience, Projects, Technical Skills en Languages. Gebruik voor talen `kind: languages` en een item met `id` en `text` per taal. Gebruik onder Experience alleen professionele functies. Geef bij Projects de naam en eventueel het jaartal op, met de organisatie als ondertitel en de technologieën in de bullets. Hou historische details in het lokale archief. Controleer dat de huidige preview geen verouderde paginabeelden bevat.
 
 ## GitHub Pages
 
