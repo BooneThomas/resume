@@ -134,7 +134,11 @@ def test_overflow_and_missing_glyph(doc):
     e = doc["sections"][1]["entries"][0]
     e["bullets"] = [dict(id=f"x{i}", text="Typfout tot heden.") for i in range(58)]
     result = build_pdf(doc, Path("long"))
-    assert result["pages"] == 2 and result["warnings"]
+    assert result["pages"] == 2 and not result["warnings"]
+    e["bullets"].extend(dict(id=f"more{i}", text="Extra fictieve taak.") for i in range(70))
+    with pytest.raises(ValueError, match="Maximaal twee"):
+        build_pdf(doc, Path("three"))
+    del e["bullets"][58:]
     for i, bad in enumerate(["X"*500, "\U0001f984"]):
         e["title"] = bad
         with pytest.raises(ValueError, match="Overvolle|lualatex"):
@@ -315,29 +319,60 @@ def test_revision_guard(revision, change):
         w.validate_revision(before, doc, policy, public)
 
 
-def test_one_page_outputs(revision):
+@pytest.mark.parametrize("extra_section", [None, "experience", "projects"])
+def test_page_outputs(revision, extra_section):
     from src.site import PDF, prepare
     from src.model import normal
     _, doc, _ = revision
-    folder = Path("one")
-    assert build_pdf(doc, folder)["pages"] == 1
+    extra = []
+    if extra_section:
+        entries = next(s["entries"] for s in doc["sections"] if s["kind"] == extra_section)
+        for i in range(10):
+            extra.append(dict(id=f"job{i}", title=f"Fictieve opdracht {i}", right="2030",
+                              subtitle="Voorbeeldorganisatie", href=f"https://example.org/job/{i}",
+                              bullets=[dict(id=f"task{i}_{j}", text=f"Controleerde testbestand {i}.{j}.")
+                                       for j in range(4)]))
+        entries.extend(extra)
+    hidden = dict(id="reserve", title="Archiefproject", visible=False, href="https://example.org/reserve",
+                  bullets=[dict(id="reserve_task", text="Onzichtbare taak.")])
+    doc["sections"][2]["entries"].append(hidden)
+    count = 2 if extra else 1
+    folder = Path("rendered")
+    result = build_pdf(validate(doc), folder)
+    assert result["pages"] == count and not result["warnings"]
+    pages = [normal(t) for t in (folder / "text.txt").read_text(encoding="utf-8").split("\f") if t.strip()]
+    assert all(t in pages[0] for t in ("Voorbeeldstudent", "Education", "Experience"))
+    for entry in extra:
+        page, = [p for p in pages if entry["title"] in p]
+        assert all(b["text"] in page for b in entry["bullets"])
+    for section in doc["sections"]:
+        first = section["entries"][0]
+        assert any(section["heading"] in p and first.get("title", first.get("text")) in p for p in pages)
     out = Path("preview")
     prepare(doc, folder, out)
     text = normal((folder / "text.txt").read_text(encoding="utf-8"))
     html = (out / "docs/index.html").read_text(encoding="utf-8")
+    for value in (hidden["title"], hidden["href"], hidden["bullets"][0]["text"]):
+        assert value not in text and value not in html
     headings = [s["heading"] for s in doc["sections"]]
     assert [text.index(t) for t in headings] == sorted(text.index(t) for t in headings)
     assert "Test A: Native | Test B: B2" in text
     assert "CONTACT" not in text and "Interesses" not in html
     assert all(c["text"] in text and c["text"] in html for c in doc["person"]["contacts"])
-    assert html.count("<h2>") == 5 and html.count("<h3 ") == 6
+    assert html.count("<h2>") == 5 and html.count("<h3 ") == 6 + len(extra)
+    assert all(e["title"] in html and e["href"] in html for e in extra)
     assert (out / "docs" / PDF).read_bytes() == (folder / "cv.pdf").read_bytes()
-    assert [f.name for f in (out / "docs").glob("page-*.png")] == ["page-1.png"]
+    images = [f"page-{n}.png" for n in range(1, count + 1)]
+    assert sorted(f.name for f in (out / "docs").glob("page-*.png")) == images
     md = (out / "README.md").read_text(encoding="utf-8")
-    assert md.count("![CV") == 1 and "page-2" not in md
+    assert md.count("![CV") == count
+    for n, image in enumerate(images, 1):
+        assert f"[![CV · {n}/{count}](docs/{image})](docs/{PDF})" in md
+        assert (out / "docs" / image).read_bytes() == (folder / image).read_bytes()
 
     allowed = {"README.md", "docs/.nojekyll", "docs/index.html", "docs/style.css",
-               f"docs/{PDF}", "docs/page-1.png", "docs/fonts/LICENSE.txt"}
+               f"docs/{PDF}", "docs/fonts/LICENSE.txt"}
+    allowed.update("docs/" + image for image in images)
     allowed.update("docs/fonts/" + name for name in fonts.WEB)
     assert {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()} == allowed
     for name in (*fonts.WEB, "LICENSE.txt"):
@@ -400,6 +435,27 @@ def test_inter_layout(doc):
     assert title[:2] == ("InterDisplay-SemiBold", 11)
     assert date[:2] == ("Inter-Regular", 10)
     assert title[2] == date[2]
+
+
+def test_project_visibility(doc):
+    from src.site import website
+    from src.latex import render
+    project = doc["sections"][2]["entries"][0]
+    original = deepcopy(doc)
+    project["visible"] = False
+    validate(doc)
+    w.save(w.CONFIG, b"contacts: [c02]")
+    assert all(s["kind"] != "projects" for s in select(doc, w.CONFIG)["sections"])
+    for output in (render(doc), website(doc), str(list(reading(doc)))):
+        assert "Projecten" not in output and project["title"] not in output
+    project["visible"] = True
+    assert render(doc) == render(original) and website(doc) == website(original)
+    assert list(reading(doc)) == list(reading(original))
+    del project["visible"]
+    assert doc == original
+    project["visible"] = "false"
+    with pytest.raises(ValueError, match="visible"):
+        validate(doc)
 
 
 def test_project_stack_is_metadata(doc):

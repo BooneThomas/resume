@@ -47,6 +47,8 @@ def inspect(data, folder, demo=False):
         require(not re.search(r"[\\/](?:Users|home|tmp|build)[\\/]|[A-Za-z]:[\\/]", str(value), re.I),
                 "Lokaal pad in metadata")
     count = len(pdf.pages)
+    require(1 <= count <= 2, f"{count} pagina's in {folder}. Maximaal twee A4's toegestaan. "
+            "Bespreek de inhoud en de paginaovergangen met de eigenaar.")
     info = run(folder, "pdfinfo", "-f", "1", "-l", str(count), "cv.pdf")
     require(count and re.search(rf"Pages:\s+{count}\b", info) and info.count("(A4)") == count,
             "Ongeldig paginaformaat of aantal")
@@ -78,6 +80,10 @@ def inspect(data, folder, demo=False):
     pages = text.rstrip("\r\n").removesuffix("\f").split("\f")
     require(len(pages) == count and all(normal(p) for p in pages), "Lege of ontbrekende pagina")
     compare(data, text, urls, folder)
+    if count == 2:
+        headings = {normal(s["heading"]) for s in data["sections"] if "heading" in s}
+        require(normal(pages[0].strip().splitlines()[-1]) not in headings,
+                f"Losse sectiekop onderaan pagina 1 in {folder}")
     # Poppler reads original case via ActualText. Independently check the drawn capitals.
     glyphs = "\n".join(page.extract_text() for page in pdf.pages)
     expected = normal(" ".join(t for t, _ in reading(data, heading_style=str.upper)))
@@ -90,7 +96,7 @@ def inspect(data, folder, demo=False):
     run(folder, "pdftoppm", "-png", "-r", "216", "cv.pdf", "page")
     require(len(list(folder.glob("page-*.png"))) == count, "Ontbrekend paginabeeld")
     return {"fonts": sorted(used), "pages": count, "units": len(list(reading(data))), "links": len(urls),
-            "warnings": ["Meerdere pagina’s"] if count > 1 else []}
+            "warnings": []}
 
 
 def check_log(log):

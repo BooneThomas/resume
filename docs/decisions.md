@@ -18,7 +18,9 @@ De pdf gebruikt één A4-kolom met marges van 13,5 mm. De maten in `template/sty
 | Opleidingen en organisaties | Italic 400 | 10 pt |
 | Categorielabels | SemiBold 600 | 10 pt |
 
-De eerste sectiekop staat 21 pt onder de contactregel, gemeten tussen de basislijnen. Onder elke sectiekop staat een lijn van 0,4 pt. De inhoud springt 7 pt in en de bullettekst 22 pt. De lijst voegt 1,2 pt tussen bullets toe. Tussen opeenvolgende items komt 4 pt boven op de normale afstand. De actuele inhoud past op één pagina. Bij overloop blijft alle tekst behouden en volgt een waarschuwing.
+De eerste sectiekop staat 21 pt onder de contactregel, gemeten tussen de basislijnen. Onder elke sectiekop staat een lijn van 0,4 pt. De inhoud springt 7 pt in en de bullettekst 22 pt. De lijst voegt 1,2 pt tussen bullets toe. Tussen opeenvolgende items komt 4 pt boven op de normale afstand. Eén A4 heeft de voorkeur zolang de inhoud comfortabel leesbaar blijft. Twee A4’s zijn toegestaan voor relevante werkervaring en projecten. Beide lengtes doorlopen dezelfde controles zonder lengtewaarschuwing. Een derde pagina blokkeert de build van de volledige of publieke pdf.
+
+LaTeX meet elk item met de bestaande Inter-opmaak en telt bij het eerste item de sectiekop mee. Als de resterende ruimte te klein is, begint het blok op de volgende pagina. Een item dat zelf langer is dan een pagina mag doorlopen. De pdf-controle blokkeert een losse sectiekop aan het einde van pagina één. De bronvolgorde blijft leidend. De eigenaar bepaalt welke informatie op pagina één voorrang krijgt. De website blijft doorlopend en vraagt bij afdrukken om items bij elkaar te houden.
 
 De [optische Display-uitvoering van Inter](https://rsms.me/inter/) geeft titels compactere lettervormen. Een breedtemeting reserveert 7 pt vóór het rechtsveld. Projectregels tonen alleen naam en eventueel jaartal. Technologieën staan in de bullets. Bij overloop breekt de tekst af en komt het rechtsveld rechts op de volgende regel. De regel kent geen projectnamen. De template bewaart korte slotgroepen bij bullets bij elkaar.
 

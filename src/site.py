@@ -9,7 +9,7 @@ import shutil
 
 from . import fonts
 from .latex import rich
-from .model import compare, parse, require, validate, reading
+from .model import compare, parse, require, validate, reading, visible_sections
 
 OWNER = "BooneThomas"
 URL = "https://boonethomas.github.io/resume/"
@@ -22,6 +22,7 @@ def select(data, config):
             and isinstance(options["contacts"], list), "content/public.yaml: verwacht contacts-lijst")
     allowed = options["contacts"]
     result = deepcopy(data)
+    result["sections"] = visible_sections(result)
     p = result["person"]
     excluded = [c for c in p["contacts"] if c["id"] not in allowed]
     p["contacts"] = [c for c in p["contacts"] if c["id"] in allowed]
@@ -77,7 +78,7 @@ def website(data):
         out.append(inline_items(anchor(c["text"], c.get("href")) for c in p["contacts"]))
         out.append("</div>")
     out.append("</header>")
-    for s in data["sections"]:
+    for s in visible_sections(data):
         tag = "section" if "heading" in s else "div"
         out.append(f"<{tag}>")
         if "heading" in s:

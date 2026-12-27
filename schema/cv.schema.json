@@ -249,6 +249,10 @@
           },
           "minItems": 1
         },
+        "visible": {
+          "type": "boolean",
+          "default": true
+        },
         "stack": {
           "$ref": "#/$defs/text"
         },

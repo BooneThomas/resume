@@ -1,6 +1,6 @@
 from itertools import groupby
 import re
-from .model import ranges
+from .model import ranges, visible_sections
 
 
 def escape(text):
@@ -66,16 +66,35 @@ def render(data):
             contact = linked(c["text"], c.get("href"))
             contacts.append(r"\Contact{" + contact + "}")
         macro("Contacts", r"\Separator{}".join(contacts))
-    for section in data["sections"]:
+    def keep_entry(start):
+        body = "\n".join(lines[start:])
+        del lines[start:]
+        macro("KeepEntry", body)
+
+    # When only skills and languages follow, prefer a year boundary over
+    # leaving just those short sections on the last page. KeepEntry measures
+    # the group, so a CV that fits on one page needs no explicit page break.
+    tail = None
+    sections = visible_sections(data)
+    for index, section in enumerate(sections):
+        start = len(lines)
         if "heading" in section:
             heading(section["heading"])
         if section["kind"] == "languages":
             macro("Block", r" \textbar{} ".join(rich(e) for e in section["entries"]))
+            keep_entry(start)
             continue
         for position, e in enumerate(section["entries"]):
+            if position:
+                start = len(lines)
+                if (section["kind"] == "projects" and e.get("right")
+                        and section["entries"][position - 1].get("right") != e["right"]
+                        and [s["kind"] for s in sections[index + 1:]] == ["skills", "languages"]):
+                    tail = start
             if "text" in e:
                 label = r"\textbf{" + escape(e["label"]) + ":} " if "label" in e else ""
                 macro("Skill", label + rich(e))
+                keep_entry(start)
                 continue
             if "title" in e:
                 if position or "heading" not in section:
@@ -102,4 +121,7 @@ def render(data):
                         macro("Bullet" if points else "Block", body)
                     if points:
                         lines.append(r"\end{points}}")
+            keep_entry(start)
+    if tail is not None:
+        keep_entry(tail)
     return "\n".join(lines)

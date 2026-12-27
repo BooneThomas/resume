@@ -89,5 +89,5 @@ li::marker { font-size: .8em }
   body, main { margin: 0; padding: 0; max-width: none; border: 0 }
   :root { font-size: 11pt; background: white }
   h2, h3 { break-after: avoid }
-  li { break-inside: avoid }
+  .entry, li { break-inside: avoid }
 }

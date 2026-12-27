@@ -112,6 +112,19 @@ def source(path=Path("content/cv.yaml")):
     return validate(parse(path.read_bytes()))
 
 
+def visible_sections(data):
+    """Filter projects for all renderers without changing the editable source."""
+    sections = []
+    for section in data["sections"]:
+        if section["kind"] == "projects":
+            entries = [e for e in section["entries"] if e.get("visible", True)]
+            if not entries:
+                continue
+            section = dict(section, entries=entries)
+        sections.append(section)
+    return sections
+
+
 def reading(data, *, heading_style=str):
     """Yield visible units and URI destinations in source order."""
     def block(b, marker=""):
@@ -125,7 +138,7 @@ def reading(data, *, heading_style=str):
         yield heading_style(p["contact_heading"]), []
     for i, c in enumerate(p["contacts"]):
         yield ("| " if i else "") + c["text"], [c["href"]] if "href" in c else []
-    for s in data["sections"]:
+    for s in visible_sections(data):
         if "heading" in s:
             yield heading_style(s["heading"]), []
         for position, e in enumerate(s["entries"]):

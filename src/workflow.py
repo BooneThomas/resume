@@ -256,7 +256,7 @@ def verify(folder, code, versions):
 def approve(code, versions, note):
     report = verify(CURRENT, code, versions)
     warnings = report["full"]["warnings"] + report.get("public", {}).get("warnings", [])
-    require(not warnings or (note and note.strip()), "Motiveer meerdere pagina’s met --note")
+    require(not warnings or (note and note.strip()), "Motiveer waarschuwingen met --note")
     if BASE.exists() and read(BASE / "report.json")["version"] == report["version"]:
         verify(BASE, code, versions)
         print("Reeds goedgekeurd")

@@ -39,7 +39,7 @@ De pdf-stijlen staan in `template/style.tex` en de schermstijlen in `template/st
 
 ## Eén bron, twee selecties
 
-`content/cv.yaml` bewaart alle persoonlijke tekst. Bewerk alleen deze bron. `content/public.yaml` kiest uitsluitend de publieke contact-ID’s, bijvoorbeeld `contacts: [c01]` met de fictieve ID uit `examples/demo.yaml`. `contacts: []` verbergt het hele contactblok. Zonder dat bestand ontstaat alleen de volledige versie. De volgorde blijft die van de bron. Alle overige tekst én links blijven zichtbaar. Controleer dus ook vrije tekst, projectlinks, titel, bestandsnaam en GitHub-profiel. De controle onderschept herhaling van uitgesloten contactwaarden, geen parafrases.
+`content/cv.yaml` bewaart alle persoonlijke tekst. Bewerk alleen deze bron. `content/public.yaml` kiest uitsluitend de publieke contact-ID’s, bijvoorbeeld `contacts: [c01]` met de fictieve ID uit `examples/demo.yaml`. `contacts: []` verbergt het hele contactblok. Zonder dat bestand ontstaat alleen de volledige versie. De volgorde blijft die van de bron. De projectselectie geldt voor beide pdf’s en de website. Alle overige tekst én links blijven zichtbaar. Controleer dus ook vrije tekst, projectlinks, titel, bestandsnaam en GitHub-profiel. De controle onderschept herhaling van uitgesloten contactwaarden, geen parafrases.
 
 Voor een nieuwe chat kun je starten met “Lees AGENTS.md in de hoofdmap, controleer de huidige status en pas alleen mijn volgende verzoek toe. Leg vooraf uit welke velden je wilt wijzigen en waarom.” Deel persoonlijke bestanden uitsluitend met vertrouwde hulpmiddelen.
 
@@ -64,7 +64,7 @@ Gebruik de voorbeelden in `examples/demo.yaml`. Kopieer de structuur van één i
 | --- | --- |
 | Opleiding | `education` met `title` voor instelling, `right` voor plaats, `subtitle` voor opleiding en `subright` voor periode |
 | Stage of baan | `experience` met functie, periode, organisatie en plaats of de bestaande volgorde uit de bron. Voeg bijdragen toe als `bullets` |
-| Project | `projects` met `title`, optioneel een link, jaartal, organisatie en bullets. Het veld `stack` is uitsluitend metadata |
+| Project | `projects` met optioneel `visible: false` om het project lokaal te bewaren. Gebruik `title`, optioneel een link, jaartal, organisatie en bullets. Het veld `stack` is uitsluitend metadata |
 | Vaardigheden | `skills` met `label` en `text`, of de volledige letterlijke regel in `text` |
 | Andere rubriek | `custom` met `blocks` van soort `paragraph` of `bullet` |
 
@@ -88,7 +88,7 @@ Gebruik deze procedure uitsluitend als de eigenaar expliciet een brondocument vo
 
 Bij import bevat `review/import.md` de tweerichtingscontrole. Bewaar ook het origineel, `import.yaml`, `import.json` en `issues.json`. Open kwesties gebruiken `id`, `description`, `location`, `blocking` en `resolution`. Vul een concrete oplossing in en controleer opnieuw. Bij expliciete wijzigingen vóór het eerste akkoord bewaart `review/revision.json` de lijst met gearchiveerde ID’s en redenen, de secties, een controlewaarde voor de contacten, de publieke selectie en een controlewaarde voor het exacte verschil met de import. Zo kan de eigenaar de herwerkte versie als eerste beoordelen. De import zelf blijft ongewijzigd. Voor een nieuwe bron volg je de [importprocedure](#een-nieuw-brondocument).
 
-Na visuele controle en uitdrukkelijk akkoord op de exacte twaalf tekens én op de vermelde publieke selectie kan de eigenaar onderstaande opdrachten uitvoeren. Vervang CODE. Gebruik alleen bij meerdere pagina’s een extra argument `--note` met je motivering.
+Na visuele controle en uitdrukkelijk akkoord op de exacte twaalf tekens én op de vermelde publieke selectie kan de eigenaar onderstaande opdrachten uitvoeren. Vervang CODE. Een tweede pagina vereist geen `--note`. Gebruik dit argument om eventuele andere waarschuwingen te motiveren.
 
 ```powershell
 python cv.py approve CODE
@@ -106,6 +106,21 @@ De zichtbare tekst staat uitsluitend in `content/cv.yaml`. Het importarchief bli
 Bij een nieuwe opdracht vóór het eerste akkoord vergelijk je de wijzigingen met `review/start/cv.yaml` en de letterlijke import. Controleer elk gewijzigd pad en de bijbehorende oude en nieuwe waarde tegen het verzoek. Bereken pas daarna de nieuwe `delta` via `digest(encode(list(changes(imported, doc))))` uit `src.workflow`, met beide documenten ingelezen via `source`. De controlewaarde voor contacten is `digest(encode(doc["person"]["contacts"]))`. Een gewijzigde controlewaarde is geen akkoord. Neem het revisiebestand mee in de back-up en laat het nooit automatisch vernieuwen tijdens een build.
 
 De standaardsjabloon gebruikt een professionele titel en vier contacten. Daarna volgen Education, Experience, Projects, Technical Skills en Languages. Gebruik voor talen `kind: languages` en een item met `id` en `text` per taal. Gebruik onder Experience alleen professionele functies. Geef bij Projects de naam en eventueel het jaartal op, met de organisatie als ondertitel en de technologieën in de bullets. Hou historische details in het lokale archief. Controleer dat de huidige preview geen verouderde paginabeelden bevat.
+
+## Projecten tonen of bewaren
+
+In `content/cv.yaml` is een project standaard zichtbaar. Zet `visible: false` op hetzelfde niveau als `title` om de volledige vermelding inclusief links weg te laten uit beide pdf’s, de README-preview en de website. De bron behoudt alle velden en de oorspronkelijke positie. Als alle projecten verborgen zijn, vervalt ook de sectiekop in de uitvoer.
+
+Verwijder op verzoek de regel `visible: false` bij het gewenste project of zet de waarde op `true`. Gebruik een booleaanse waarde zonder aanhalingstekens. Volg de gewone updateprocedure en controleer de wijziging met `diff --since-start`. De zichtbaarheid staat los van de contactselectie en het aantal pagina’s. Controleer bij een vacatureversie de selectie opnieuw vóór een eventuele publieke vrijgave.
+
+## Lengte en paginaovergangen
+
+Geef in deze volgorde voorrang aan relevante, inhoudelijk sterke informatie, leesbaarheid, een professionele en consistente lay-out, efficiënt ruimtegebruik en ten slotte de lengte. Kies bij voorkeur één A4 als alles comfortabel leesbaar is. Gebruik maximaal twee A4’s wanneer relevante werkervaring en projecten dit rechtvaardigen. Behoud Inter, de vaste groottes en de marges van 13,5 mm.
+
+- Controleer na `check` de volledige en de publieke pdf afzonderlijk. Houd de belangrijkste informatie op pagina één. Controleer aan beide kanten van de overgang dat sectiekoppen bij hun eerste item staan en dat functies en projecten zoveel mogelijk bijeenblijven. Bespreek een andere volgorde eerst met de eigenaar.
+- Een derde pagina blokkeert de controle. Bekijk de gegenereerde `cv.pdf` in de gemelde map en bespreek concrete opties. Schrap nooit zelfstandig relevante inhoud en verklein de typografie nooit automatisch.
+- De README toont één gekoppelde afbeelding per publieke pdf-pagina. De website blijft doorlopend met één download. Controleer bij de overstap naar twee pagina’s ook `docs/page-2.png` en de nummering in `README.md`. Controleer bij terugkeer naar één pagina dat de tweede afbeelding en verwijzing verdwenen zijn. Neem ook deze wijzigingen mee bij het expliciet stagen.
+- Test de paginering met `python -m pytest -q -k "page_outputs or overflow"`. De tests gebruiken uitsluitend fictieve gegevens.
 
 ## GitHub Pages
 

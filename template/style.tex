@@ -36,7 +36,20 @@
 \newcommand{\Heading}[2]{\par\Needspace{44bp}\vspace{9.6bp}%
   {\Section\ActualStart{#2}#1\ActualEnd\par}\nobreak\vspace{2.1bp}%
   \hrule height .4bp\nobreak\vspace{7.0bp}}
-\newcommand{\Entry}{\par\Needspace{35bp}\vspace{4bp}}
+\newcommand{\Entry}{\par\vspace{4bp}}
+% Measure the first entry together with its section heading. Typeset normally
+% so an exceptional entry taller than a page can still break between bullets.
+\newbox\EntryBox
+\newdimen\PreviousDepth
+\newcommand{\KeepEntry}[1]{\par
+  \PreviousDepth=\prevdepth
+  \setbox\EntryBox=\vbox{\prevdepth=\PreviousDepth #1\par}%
+  \ifdim\ht\EntryBox>\textheight
+    \Needspace{85bp}%
+  \else
+    \Needspace{\dimexpr\ht\EntryBox+\dp\EntryBox\relax}%
+  \fi
+  #1\par}
 \newcommand{\Pair}[3]{\par\begingroup\raggedright\leftskip=\inset
   \settowidth{\pairwidth}{#1\hspace{7bp}#2}%
   \if\relax\detokenize{#3}\relax #1\par
